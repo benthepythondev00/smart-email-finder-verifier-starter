@@ -1,0 +1,42 @@
+[
+  {
+    "email": "tim.cook@apple.com",
+    "first_name": "Tim",
+    "last_name": "Cook",
+    "domain": "apple.com",
+    "is_valid_format": true,
+    "has_mx_records": true,
+    "is_verified": false,
+    "is_catch_all": null,
+    "confidence_score": 45,
+    "verification_method": "pattern_fallback",
+    "smtp_code": null,
+    "smtp_message": null,
+    "mx_host": "mx-in.g.apple.com",
+    "patterns_tried": 8,
+    "verification_time_ms": 20073,
+    "error": "SMTP verification blocked/timeout - using pattern-based guess",
+    "confidence_band": "low",
+    "needs_review": true
+  },
+  {
+    "email": "satya.nadella@microsoft.com",
+    "first_name": "Satya",
+    "last_name": "Nadella",
+    "domain": "microsoft.com",
+    "is_valid_format": true,
+    "has_mx_records": true,
+    "is_verified": false,
+    "is_catch_all": null,
+    "confidence_score": 45,
+    "verification_method": "pattern_fallback",
+    "smtp_code": null,
+    "smtp_message": null,
+    "mx_host": "microsoft-com.mail.protection.outlook.com",
+    "patterns_tried": 8,
+    "verification_time_ms": 40047,
+    "error": "SMTP verification blocked/timeout - using pattern-based guess",
+    "confidence_band": "low",
+    "needs_review": true
+  }
+]

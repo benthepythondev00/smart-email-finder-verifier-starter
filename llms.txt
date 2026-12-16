@@ -1,0 +1,33 @@
+# Smart Email Finder & Verifier Starter
+
+> Zero-dependency Python and Node.js CLI starter for the Smart Email Finder & Verifier Apify Actor. Finds the likeliest work email from a name and company domain, checks format and MX records, runs an SMTP mailbox check where port 25 is open, flags catch-all domains and returns a confidence score.
+
+## Quick facts
+
+- Product: https://apify.com/benthepythondev/smart-email-finder-verifier
+- OpenAPI: https://apify.com/benthepythondev/smart-email-finder-verifier/api/openapi
+- Endpoint: POST https://api.apify.com/v2/acts/benthepythondev~smart-email-finder-verifier/run-sync-get-dataset-items
+- Auth: Authorization: Bearer $APIFY_TOKEN (free token at https://console.apify.com/settings/integrations)
+- Price: $0.005 per result on Free ($5.00 per 1,000), $0.0045 Bronze, $0.00425 Silver, $0.004 Gold, $0.00375 Platinum, $0.0035 Diamond; Actor Start $0.00005 per GB on Free (verified December 15, 2026)
+- Limits: maxPatternsToTest 1-14 (Actor default 8); verificationLevel format, mx or smtp (Actor default smtp); timeout 3-30 seconds (default 5); contacts array or csvInput
+- Derived fields: confidence_band (high >= 80, medium 50-79, low < 50, none when no email); needs_review true when an email is unverified, catch-all or below 80 confidence
+
+## Files
+
+- python/fetch_smart_email.py: Python 3.9+ CLI, zero dependencies
+- node/fetch_smart_email.mjs: Node.js 18+ CLI, zero dependencies
+- examples/sample-input.json: sample input for two contacts
+- examples/sample-output.json: real rows from a live run on 2026-12-15
+- tests/test_starter.py: unit tests
+
+## Example input
+
+{"contacts":[{"first_name":"Tim","last_name":"Cook","domain":"apple.com"},{"first_name":"Satya","last_name":"Nadella","domain":"microsoft.com"}],"maxPatternsToTest":8,"verificationLevel":"smtp","detectCatchAll":true,"timeout":5}
+
+## Output fields
+
+email, first_name, last_name, domain, is_valid_format, has_mx_records, is_verified, is_catch_all, confidence_score, verification_method, smtp_code, smtp_message, mx_host, patterns_tried, verification_time_ms, error, confidence_band, needs_review
+
+## Example command
+
+python3 python/fetch_smart_email.py --contact "Tim,Cook,apple.com" --level mx --max-charge 0.05 --csv found.csv

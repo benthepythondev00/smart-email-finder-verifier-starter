@@ -1,0 +1,18 @@
+{
+  "contacts": [
+    {
+      "first_name": "Tim",
+      "last_name": "Cook",
+      "domain": "apple.com"
+    },
+    {
+      "first_name": "Satya",
+      "last_name": "Nadella",
+      "domain": "microsoft.com"
+    }
+  ],
+  "maxPatternsToTest": 8,
+  "verificationLevel": "smtp",
+  "detectCatchAll": true,
+  "timeout": 5
+}
